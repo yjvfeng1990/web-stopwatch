@@ -1,0 +1,676 @@
+/* WEB秒表计时器 - 样式文件 */
+/* 设计原则：简洁、现代、响应式 */
+
+:root {
+    /* 亮色主题变量 */
+    --primary-color: #2196f3;
+    --primary-dark: #1976d2;
+    --primary-light: #bbdefb;
+    --secondary-color: #ff9800;
+    --success-color: #4caf50;
+    --danger-color: #f44336;
+    --warning-color: #ffc107;
+    --text-color: #333333;
+    --text-secondary: #666666;
+    --bg-color: #f5f7fa;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+    /* 暗色主题变量 */
+    --primary-color: #64b5f6;
+    --primary-dark: #42a5f5;
+    --primary-light: #90caf9;
+    --text-color: #f5f5f5;
+    --text-secondary: #b0b0b0;
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --border-color: #333333;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* 基础重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: var(--transition);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.app-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+.app-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.app-header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.app-header h1 i {
+    font-size: 2.8rem;
+    color: var(--secondary-color);
+}
+
+.app-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* 主内容区域 */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .main-content {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+/* 秒表容器 */
+.stopwatch-container {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.stopwatch-container:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* 时间显示区域 */
+.time-display {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg-color) 100%);
+    border-radius: 15px;
+    border: 2px solid var(--primary-color);
+}
+
+.time-value {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.time-label {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+}
+
+/* 控制按钮区域 */
+.control-panel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+@media (min-width: 480px) {
+    .control-panel {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.control-btn {
+    padding: 18px 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 60px;
+}
+
+.control-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn:active:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 按钮点击动画 */
+.control-btn.clicking {
+    animation: buttonClick 0.2s ease;
+}
+
+@keyframes buttonClick {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .control-btn {
+        min-height: 70px;
+        padding: 20px 10px;
+        font-size: 1.2rem;
+    }
+    
+    .control-btn:active:not(:disabled) {
+        background-color: var(--primary-dark);
+        transform: scale(0.97);
+    }
+    
+    .start-btn:active:not(:disabled) {
+        background-color: var(--success-color);
+    }
+    
+    .pause-btn:active:not(:disabled) {
+        background-color: var(--warning-color);
+    }
+    
+    .reset-btn:active:not(:disabled) {
+        background-color: var(--danger-color);
+    }
+    
+    .lap-btn:active:not(:disabled) {
+        background-color: var(--primary-dark);
+    }
+}
+
+/* 按钮状态增强 */
+.control-btn.enabled {
+    position: relative;
+}
+
+.control-btn.enabled::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border: 2px solid var(--primary-color);
+    border-radius: 14px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.control-btn.enabled:hover::after {
+    opacity: 0.3;
+}
+
+/* 按钮状态指示器 */
+.btn-status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-left: 8px;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+
+.start-btn.active .btn-status-indicator {
+    background-color: #4caf50;
+    box-shadow: 0 0 8px #4caf50;
+}
+
+.pause-btn.active .btn-status-indicator {
+    background-color: #ff9800;
+    box-shadow: 0 0 8px #ff9800;
+}
+
+/* 键盘快捷键提示 */
+.key-hint {
+    display: inline-block;
+    font-size: 0.7rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease;
+}
+
+.control-btn:hover .key-hint {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* 触摸设备上隐藏键盘提示 */
+@media (hover: none) and (pointer: coarse) {
+    .key-hint {
+        display: none;
+    }
+}
+
+.control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* 优化新增：增强的禁用状态 */
+.control-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(50%);
+    box-shadow: none !important;
+}
+
+/* 优化新增：运行状态动画 */
+.control-btn.running {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+/* 优化新增：按钮按下状态 */
+.control-btn.pressed {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 优化新增：按钮特定状态 */
+.start-btn.active {
+    background-color: #2e7d32; /* 更深的绿色 */
+}
+
+.pause-btn.active {
+    background-color: #f57c00; /* 更深的橙色 */
+}
+
+.reset-btn.active {
+    background-color: #d32f2f; /* 更深的红色 */
+}
+
+.lap-btn.active {
+    background-color: #1565c0; /* 更深的蓝色 */
+}
+
+.start-btn {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.pause-btn {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+.reset-btn {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.lap-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* 计次区域 */
+.lap-section {
+    background-color: var(--bg-color);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.lap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.lap-header h3 {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lap-count {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.lap-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.lap-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+.lap-empty i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: var(--primary-light);
+}
+
+.lap-hint {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    color: var(--text-secondary);
+}
+
+.lap-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--primary-color);
+    transition: var(--transition);
+}
+
+.lap-item:hover {
+    background-color: var(--primary-light);
+    transform: translateX(5px);
+}
+
+.lap-number {
+    font-weight: 700;
+    color: var(--primary-color);
+    min-width: 40px;
+}
+
+.lap-time {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.lap-duration {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* 状态指示器 */
+.status-indicator {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    background-color: var(--bg-color);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.status-item {
+    padding: 10px;
+}
+
+.status-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.status-value {
+    display: block;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+/* 设置面板 */
+.settings-panel {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.settings-header h3 {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-toggle {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.settings-toggle:hover {
+    color: var(--primary-color);
+    transform: rotate(180deg);
+}
+
+.settings-content {
+    display: grid;
+    gap: 20px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting-item label {
+    font-weight: 500;
+}
+
+.setting-item select {
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.setting-item select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* 开关样式 */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: var(--transition);
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: var(--transition);
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+/* 页脚 */
+.app-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.footer-info {
+    margin-top: 5px;
+    font-size: 0.8rem;
+    font-family: 'Roboto Mono', monospace;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* 动画效果 */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.running {
+    animation: pulse 2s infinite;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .time-value {
+        font-size: 3rem;
+    }
+    
+    .control-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .status-indicator {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .app-header h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .time-value {
+        font-size: 2.5rem;
+    }
+    
+    .control-btn {
+        font-size: 1rem;
+        padding: 15px 8px;
+    }
+    
+    .app-container {
+        padding: 10px;
+    }
+    
+    .stopwatch-container {
+        padding: 20px;
+    }
+}

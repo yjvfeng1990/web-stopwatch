@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web秒表计时器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1><i class="fas fa-stopwatch"></i> Web秒表计时器</h1>
+            <p class="app-subtitle">高精度毫秒级计时工具</p>
+        </header>
+
+        <main class="main-content">
+            <div class="stopwatch-container">
+                <!-- 时间显示区域 -->
+                <div class="time-display">
+                    <div class="time-value" id="timeDisplay">00:00:00.000</div>
+                    <div class="time-label">时:分:秒.毫秒</div>
+                </div>
+
+                <!-- 控制按钮区域 -->
+                <div class="control-panel">
+                    <button class="control-btn start-btn enabled" id="startBtn" 
+                            title="开始计时 (空格键)" data-key="Space">
+                        <i class="fas fa-play"></i> 开始
+                        <span class="btn-status-indicator"></span>
+                        <span class="key-hint">空格键</span>
+                    </button>
+                    <button class="control-btn pause-btn" id="pauseBtn" disabled 
+                            title="暂停计时 (空格键)" data-key="Space">
+                        <i class="fas fa-pause"></i> 暂停
+                        <span class="btn-status-indicator"></span>
+                        <span class="key-hint">空格键</span>
+                    </button>
+                    <button class="control-btn reset-btn" id="resetBtn" disabled 
+                            title="重置计时器 (R键)" data-key="KeyR">
+                        <i class="fas fa-redo"></i> 重置
+                        <span class="btn-status-indicator"></span>
+                        <span class="key-hint">R键</span>
+                    </button>
+                    <button class="control-btn lap-btn" id="lapBtn" disabled 
+                            title="记录分段 (L键)" data-key="KeyL">
+                        <i class="fas fa-flag"></i> 计次
+                        <span class="btn-status-indicator"></span>
+                        <span class="key-hint">L键</span>
+                    </button>
+                </div>
+
+                <!-- 计次列表区域 -->
+                <div class="lap-section">
+                    <div class="lap-header">
+                        <h3><i class="fas fa-list-ol"></i> 分段记录</h3>
+                        <div class="lap-count" id="lapCount">0 次</div>
+                    </div>
+                    <div class="lap-list" id="lapList">
+                        <!-- 计次记录将动态插入到这里 -->
+                        <div class="lap-empty">
+                            <i class="fas fa-flag-checkered"></i>
+                            <p>暂无分段记录</p>
+                            <p class="lap-hint">点击"计次"按钮记录分段时间</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 状态指示器 -->
+                <div class="status-indicator">
+                    <div class="status-item">
+                        <span class="status-label">状态:</span>
+                        <span class="status-value" id="statusText">已停止</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">精度:</span>
+                        <span class="status-value">毫秒级</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">计时:</span>
+                        <span class="status-value" id="elapsedTime">0秒</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 设置面板（后续扩展） -->
+            <div class="settings-panel" id="settingsPanel">
+                <div class="settings-header">
+                    <h3><i class="fas fa-cog"></i> 设置</h3>
+                    <button class="settings-toggle" id="settingsToggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div class="settings-content">
+                    <div class="setting-item">
+                        <label for="themeSelect">主题:</label>
+                        <select id="themeSelect">
+                            <option value="light">亮色主题</option>
+                            <option value="dark">暗色主题</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="soundToggle">声音提示:</label>
+                        <label class="switch">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label for="precisionSelect">时间精度:</label>
+                        <select id="precisionSelect">
+                            <option value="millisecond">毫秒</option>
+                            <option value="second">秒</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>© 2026 Web秒表计时器 | 技术总监架构设计 | 版本 1.0.0</p>
+            <p class="footer-info">使用 <code>performance.now()</code> 实现高精度计时</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
